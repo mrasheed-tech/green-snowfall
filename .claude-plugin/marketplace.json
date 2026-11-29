@@ -1,0 +1,5 @@
+{
+  "name": "green-snowfall",
+  "owner": { "name": "mrasheed-tech" },
+  "plugins": [{ "name": "green-snowfall", "source": "./" }]
+}
