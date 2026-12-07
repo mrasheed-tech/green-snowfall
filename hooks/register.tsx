@@ -5,18 +5,18 @@ import { drawScene } from './scene'
 
 const SCENE_NAME = 'snowfall'
 
-// Black only: the app shows this half even where its own mode is light.
+// Teal only: the app shows this half even where its own mode is light.
 const { theme, problems } = makeColors({
-  label: 'Black snowfall',
+  label: 'Teal snowfall',
   only: 'dark',
   roles: { accent: '#6ea8fe', danger: '#e5534b', success: '#57ab5a', warning: '#c69026', pro: '#a371f7' },
   dark: {
     gray: {
       anchors: {
-        'surface-0': '#0b0b0b',
-        'surface-1': '#141414',
-        'surface-2': '#1b1b1b',
-        'surface-3': '#222222',
+        'surface-0': '#0a3a3a',
+        'surface-1': '#0e4747',
+        'surface-2': '#125454',
+        'surface-3': '#166161',
         'text-primary': '#f2f2f2',
         'text-secondary': '#c8c8c8',
         'text-muted': '#a3a3a3',
@@ -28,9 +28,9 @@ const { theme, problems } = makeColors({
 const LOOK: ThemeSetArgs = {
   colors: theme,
   overrideColorScheme: 'dark',
-  // No blur, and only a light black veil, so the flakes stay sharp and
+  // No blur, and only a light teal veil, so the flakes stay sharp and
   // show through the panels.
-  backdrop: { scene: SCENE_NAME, glass: { blur: 0, tint: '#000000', opacity: 0.3 } },
+  backdrop: { scene: SCENE_NAME, glass: { blur: 0, tint: '#0a3a3a', opacity: 0.3 } },
 }
 
 // How full the context window is, 0 to 1. Read after each turn.
@@ -92,6 +92,6 @@ export const register: Register = on => {
     }
     const { Svg } = $.ui.resolve(e)
 
-    return <Svg source={drawScene(used)} alt="Snow falling on black, piling up as the context fills" isInteractive />
+    return <Svg source={drawScene(used)} alt="Snow falling on teal, piling up as the context fills" isInteractive />
   })
 }

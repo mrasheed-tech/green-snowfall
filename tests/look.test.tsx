@@ -7,7 +7,7 @@ const BACKDROP = {
   props: { scene: 'snowfall', plugin: 'green-snowfall', glass: { blur: 16, opacity: 0.6 } },
 } as const
 
-test('session start sets one black look with the snow scene', async ($, on) => {
+test('session start sets one teal look with the snow scene', async ($, on) => {
   let sent: unknown
   on('theme.set', (_, e) => {
     sent = e
