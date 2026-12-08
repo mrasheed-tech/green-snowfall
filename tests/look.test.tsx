@@ -7,7 +7,7 @@ const BACKDROP = {
   props: { scene: 'snowfall', plugin: 'green-snowfall', glass: { blur: 16, opacity: 0.6 } },
 } as const
 
-test('session start sets one teal look with the snow scene', async ($, on) => {
+test('session start sets one light green look with the snow scene', async ($, on) => {
   let sent: unknown
   on('theme.set', (_, e) => {
     sent = e
@@ -18,7 +18,7 @@ test('session start sets one teal look with the snow scene', async ($, on) => {
   await $.session.start({ cwd: '/', surface: 'desktop', isInteractive: true })
 
   expect(JSON.stringify(sent)).toContain('"scene":"snowfall"')
-  expect(JSON.stringify(sent)).toContain('"overrideColorScheme":"dark"')
+  expect(JSON.stringify(sent)).toContain('"overrideColorScheme":"light"')
 })
 
 test('the backdrop draws falling snow with no snow piled before any context is used', async $ => {

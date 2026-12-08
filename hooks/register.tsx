@@ -5,21 +5,20 @@ import { drawScene } from './scene'
 
 const SCENE_NAME = 'snowfall'
 
-// Teal only: the app shows this half even where its own mode is light.
+// Light only: the app shows this half even where its own mode is dark.
 const { theme, problems } = makeColors({
-  label: 'Teal snowfall',
-  only: 'dark',
-  roles: { accent: '#6ea8fe', danger: '#e5534b', success: '#57ab5a', warning: '#c69026', pro: '#a371f7' },
-  dark: {
+  label: 'Light green snowfall',
+  only: 'light',
+  roles: { accent: '#1f6feb', danger: '#cf222e', success: '#1a7f37', warning: '#9a6700', pro: '#8250df' },
+  light: {
     gray: {
       anchors: {
-        'surface-0': '#0a3a3a',
-        'surface-1': '#0e4747',
-        'surface-2': '#125454',
-        'surface-3': '#166161',
-        'text-primary': '#f2f2f2',
-        'text-secondary': '#c8c8c8',
-        'text-muted': '#a3a3a3',
+        'surface-0': '#dcf1df',
+        'surface-1': '#e6f5e8',
+        'surface-2': '#f1faf2',
+        'text-primary': '#10261a',
+        'text-secondary': '#2f4a39',
+        'text-muted': '#4d6656',
       },
     },
   },
@@ -27,10 +26,10 @@ const { theme, problems } = makeColors({
 
 const LOOK: ThemeSetArgs = {
   colors: theme,
-  overrideColorScheme: 'dark',
-  // No blur, and only a light teal veil, so the flakes stay sharp and
+  overrideColorScheme: 'light',
+  // No blur, and only a light green veil, so the flakes stay sharp and
   // show through the panels.
-  backdrop: { scene: SCENE_NAME, glass: { blur: 0, tint: '#0a3a3a', opacity: 0.3 } },
+  backdrop: { scene: SCENE_NAME, glass: { blur: 0, tint: '#eaf7ec', opacity: 0.3 } },
 }
 
 // How full the context window is, 0 to 1. Read after each turn.
@@ -92,6 +91,6 @@ export const register: Register = on => {
     }
     const { Svg } = $.ui.resolve(e)
 
-    return <Svg source={drawScene(used)} alt="Snow falling on teal, piling up as the context fills" isInteractive />
+    return <Svg source={drawScene(used)} alt="Snow falling on light green, piling up as the context fills" isInteractive />
   })
 }
